@@ -48,7 +48,7 @@ export default function App() {
   const [speed, setSpeed] = useState(4);
   const [allowDiagonal, setAllowDiagonal] = useState(false);
   const [cellSize, setCellSize] = useState(20);
-  const [version, setVersion] = useState(0); // bumps when the terrain changes
+  const [version, setVersion] = useState(0);
   const [result, setResult] = useState(null);
   const [progress, setProgress] = useState({ visited: 0, path: 0 });
   const [running, setRunning] = useState(false);
@@ -56,7 +56,6 @@ export default function App() {
 
   const planner = PLANNERS.find((p) => p.id === plannerId);
 
-  /* ---------- sizing ---------- */
   useEffect(() => {
     const fit = () => {
       const w = wrapRef.current?.clientWidth ?? 900;
@@ -68,7 +67,6 @@ export default function App() {
     return () => ro.disconnect();
   }, []);
 
-  /* ---------- drawing ---------- */
   useEffect(() => {
     const canvas = canvasRef.current;
     const dpr = window.devicePixelRatio || 1;
@@ -88,7 +86,6 @@ export default function App() {
     });
   }, [cellSize, start, goal, result, progress, version]);
 
-  /* ---------- animation ---------- */
   const stopAnimation = () => cancelAnimationFrame(animRef.current);
 
   const animate = useCallback(
@@ -128,7 +125,6 @@ export default function App() {
     animate(res);
   };
 
-  /** After the first run, edits re-plan instantly so you can see the path react. */
   const replanInstantly = useCallback(
     (s = start, g = goal, diag = allowDiagonal, id = plannerId) => {
       if (!result || running) return;
@@ -160,7 +156,6 @@ export default function App() {
     setRunning(false);
   };
 
-  /* ---------- terrain tools ---------- */
   const keepEndpointsFree = (g = gridRef.current) => {
     g.cells[start] = FREE;
     g.cells[goal] = FREE;
@@ -174,7 +169,6 @@ export default function App() {
 
   const makeMaze = () => {
     generateMaze(gridRef.current, Math.floor(Math.random() * 1e9));
-    // Snap start and goal onto open maze cells.
     const s = idx(gridRef.current, 1, 1);
     const g = idx(gridRef.current, ROWS - 2, COLS - 2);
     setStart(s);
@@ -192,8 +186,7 @@ export default function App() {
     setVersion((v) => v + 1);
   };
 
-  /* ---------- pointer editing ---------- */
-  const dragRef = useRef(null); // "start" | "goal" | "paint" | null
+  const dragRef = useRef(null);
 
   const cellFromEvent = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
@@ -248,7 +241,6 @@ export default function App() {
     dragRef.current = null;
   };
 
-  /* ---------- keyboard-free toggles ---------- */
   const toggleDiagonal = () => {
     const next = !allowDiagonal;
     setAllowDiagonal(next);

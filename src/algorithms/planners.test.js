@@ -4,7 +4,6 @@ import { bfs, dijkstra, astar, greedy, PLANNERS } from "./planners";
 import { generateMaze, scatter } from "./maze";
 import { MinHeap } from "./MinHeap";
 
-/** Checks that a path is connected, avoids walls and goes from start to goal. */
 function expectValidPath(grid, path, start, goal, allowDiagonal = false) {
   expect(path[0]).toBe(start);
   expect(path[path.length - 1]).toBe(goal);
@@ -32,7 +31,7 @@ describe("planners on an empty grid", () => {
   it.each(PLANNERS.map((p) => [p.name, p.run]))("%s finds a valid path", (_name, run) => {
     const { path } = run(grid, start, goal);
     expectValidPath(grid, path, start, goal);
-    expect(path.length - 1).toBe(18); // Manhattan distance
+    expect(path.length - 1).toBe(18);
   });
 
   it("uses diagonal moves when allowed", () => {
@@ -52,8 +51,6 @@ describe("walls and mud", () => {
   });
 
   it("Dijkstra and A* go around mud, BFS walks straight through it", () => {
-    // The straight route crosses 3 mud columns (cost 3*5 + 3 = 18);
-    // the detour through the free top row costs 4 + 6 + 4 = 14.
     const grid = createGrid(5, 7);
     for (let r = 1; r < 5; r++) {
       for (let c = 2; c <= 4; c++) grid.cells[idx(grid, r, c)] = MUD;

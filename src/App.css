@@ -4,7 +4,6 @@
   padding: 28px 24px 40px;
 }
 
-/* ---------- header ---------- */
 .top {
   display: flex;
   justify-content: space-between;
@@ -38,7 +37,6 @@
   white-space: nowrap;
 }
 
-/* ---------- controls ---------- */
 .toolbar {
   margin-top: 22px;
   display: flex;
@@ -177,7 +175,6 @@
   box-shadow: 0 10px 26px rgba(90, 77, 255, 0.35);
 }
 
-/* ---------- board + panel ---------- */
 .layout {
   margin-top: 18px;
   display: grid;

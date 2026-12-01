@@ -1,6 +1,5 @@
 import { WALL, FREE, MUD } from "./grid";
 
-/** Small seeded random generator so a maze can be reproduced from its seed. */
 export function mulberry32(seed) {
   let a = seed >>> 0;
   return function rand() {
@@ -12,10 +11,6 @@ export function mulberry32(seed) {
   };
 }
 
-/**
- * Perfect maze with a randomized depth-first search on odd cells,
- * then a few extra openings so several routes exist (more interesting for the planners).
- */
 export function generateMaze(grid, seed = Date.now(), { openings = 0.08 } = {}) {
   const rand = mulberry32(seed);
   const { rows, cols, cells } = grid;
@@ -47,7 +42,6 @@ export function generateMaze(grid, seed = Date.now(), { openings = 0.08 } = {}) 
     stack.push([r + dr, c + dc]);
   }
 
-  // Knock out some inner walls to create loops.
   for (let r = 1; r < rows - 1; r++) {
     for (let c = 1; c < cols - 1; c++) {
       const i = r * cols + c;
@@ -57,7 +51,6 @@ export function generateMaze(grid, seed = Date.now(), { openings = 0.08 } = {}) 
   return grid;
 }
 
-/** Random walls and mud patches on an empty grid. */
 export function scatter(grid, seed = Date.now(), { walls = 0.25, mud = 0.12 } = {}) {
   const rand = mulberry32(seed);
   for (let i = 0; i < grid.cells.length; i++) {

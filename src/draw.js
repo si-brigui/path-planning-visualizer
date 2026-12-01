@@ -13,10 +13,6 @@ export const COLORS = {
   goal: "#f472b6",
 };
 
-/**
- * Draws the whole grid. `visitedCount` lets the animation reveal the search
- * one step at a time; `pathCount` does the same for the final path.
- */
 export function drawGrid(ctx, grid, size, state) {
   const { start, goal, visited = [], visitedCount = 0, path = [], pathCount = 0 } = state;
   const { rows, cols, cells } = grid;
@@ -24,7 +20,6 @@ export function drawGrid(ctx, grid, size, state) {
   ctx.fillStyle = COLORS.bg;
   ctx.fillRect(0, 0, cols * size, rows * size);
 
-  // Terrain
   for (let i = 0; i < cells.length; i++) {
     if (cells[i] === 0) continue;
     const r = Math.floor(i / cols);
@@ -33,7 +28,6 @@ export function drawGrid(ctx, grid, size, state) {
     ctx.fillRect(c * size, r * size, size, size);
   }
 
-  // Explored cells, newest ones brighter (the search frontier)
   const n = Math.min(visitedCount, visited.length);
   const frontierFrom = Math.max(0, n - 12);
   for (let k = 0; k < n; k++) {
@@ -50,7 +44,6 @@ export function drawGrid(ctx, grid, size, state) {
     ctx.fillRect(c * size + 1, r * size + 1, size - 1, size - 1);
   }
 
-  // Grid lines
   if (size >= 8) {
     ctx.strokeStyle = COLORS.line;
     ctx.lineWidth = 1;
@@ -66,7 +59,6 @@ export function drawGrid(ctx, grid, size, state) {
     ctx.stroke();
   }
 
-  // Path as a line through cell centers
   const m = Math.min(pathCount, path.length);
   if (m > 1) {
     ctx.strokeStyle = COLORS.path;
@@ -84,7 +76,6 @@ export function drawGrid(ctx, grid, size, state) {
     ctx.stroke();
   }
 
-  // Start and goal markers
   drawMarker(ctx, grid, size, start, COLORS.start, "S");
   drawMarker(ctx, grid, size, goal, COLORS.goal, "G");
 }

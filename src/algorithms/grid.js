@@ -1,11 +1,3 @@
-/**
- * Grid helpers shared by all planners.
- *
- * A grid is { rows, cols, cells } where cells is a flat Uint8Array:
- *   0 = free, 1 = wall, 2 = mud (costs MUD_COST to enter)
- * A cell is addressed by its index i = r * cols + c.
- */
-
 export const FREE = 0;
 export const WALL = 1;
 export const MUD = 2;
@@ -19,7 +11,6 @@ export const idx = (grid, r, c) => r * grid.cols + c;
 export const rowOf = (grid, i) => Math.floor(i / grid.cols);
 export const colOf = (grid, i) => i % grid.cols;
 
-/** Cost of stepping INTO cell i (diagonal steps cost √2 times more). */
 export function stepCost(grid, i, diagonal = false) {
   const base = grid.cells[i] === MUD ? MUD_COST : 1;
   return diagonal ? base * Math.SQRT2 : base;
@@ -38,10 +29,6 @@ const DIAGONAL = [
   [-1, -1],
 ];
 
-/**
- * Walkable neighbours of cell i as [index, isDiagonal] pairs.
- * Diagonal moves are not allowed to cut corners between two walls.
- */
 export function neighbors(grid, i, allowDiagonal = false) {
   const r = rowOf(grid, i);
   const c = colOf(grid, i);
@@ -66,7 +53,6 @@ export function neighbors(grid, i, allowDiagonal = false) {
   return out;
 }
 
-/** Admissible heuristic: Manhattan for 4-way moves, octile for 8-way moves. */
 export function heuristic(grid, a, b, allowDiagonal = false) {
   const dr = Math.abs(rowOf(grid, a) - rowOf(grid, b));
   const dc = Math.abs(colOf(grid, a) - colOf(grid, b));
@@ -74,7 +60,6 @@ export function heuristic(grid, a, b, allowDiagonal = false) {
   return Math.max(dr, dc) + (Math.SQRT2 - 1) * Math.min(dr, dc);
 }
 
-/** Follows parent links back from the goal. Returns [] if the goal was never reached. */
 export function reconstructPath(parent, start, goal) {
   if (start !== goal && parent[goal] === -1) return [];
   const path = [goal];
@@ -86,7 +71,6 @@ export function reconstructPath(parent, start, goal) {
   return path.reverse();
 }
 
-/** Total cost of a path (cost of entering every cell after the start). */
 export function pathCost(grid, path) {
   let cost = 0;
   for (let k = 1; k < path.length; k++) {

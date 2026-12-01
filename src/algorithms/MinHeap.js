@@ -1,7 +1,3 @@
-/**
- * Binary min-heap keyed by priority. Ties are broken by insertion order,
- * which keeps the search order deterministic (useful for tests and replays).
- */
 export class MinHeap {
   constructor() {
     this.items = [];

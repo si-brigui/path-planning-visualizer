@@ -1,13 +1,6 @@
 import { MinHeap } from "./MinHeap";
 import { neighbors, heuristic, reconstructPath, stepCost } from "./grid";
 
-/**
- * Every planner returns the same shape so the UI can replay any of them:
- *   visited: cells in the order they were expanded (for the animation)
- *   path:    cells from start to goal, or [] when there is no path
- */
-
-/** Breadth-first search: shortest in number of steps, ignores mud cost. */
 export function bfs(grid, start, goal, { allowDiagonal = false } = {}) {
   const n = grid.cells.length;
   const parent = new Int32Array(n).fill(-1);
@@ -33,12 +26,6 @@ export function bfs(grid, start, goal, { allowDiagonal = false } = {}) {
   return { visited, path: reconstructPath(parent, start, goal) };
 }
 
-/**
- * Shared best-first search. The priority decides the algorithm:
- *   Dijkstra: g          (cost so far)            -> cheapest path, explores a lot
- *   A*:       g + h      (cost so far + estimate)  -> cheapest path, explores less
- *   Greedy:   h          (estimate only)           -> fast, path not always cheapest
- */
 function bestFirst(grid, start, goal, allowDiagonal, priorityOf) {
   const n = grid.cells.length;
   const parent = new Int32Array(n).fill(-1);
@@ -51,7 +38,7 @@ function bestFirst(grid, start, goal, allowDiagonal, priorityOf) {
   open.push(start, priorityOf(0, start));
   while (open.size > 0) {
     const cur = open.pop();
-    if (closed[cur]) continue; // stale heap entry
+    if (closed[cur]) continue;
     closed[cur] = 1;
     visited.push(cur);
     if (cur === goal) break;
