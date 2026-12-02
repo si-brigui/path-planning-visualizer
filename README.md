@@ -1,5 +1,7 @@
 # Path Planning Visualizer
 
+**Live demo:** [visualizer-4.netlify.app](https://visualizer-4.netlify.app/)
+
 **How does a robot find its way?** Draw walls and mud on a grid, drag the start and goal, and watch four classic planners search for a route: **A\***, **Dijkstra**, **breadth-first search** and **greedy best-first search**.
 
 ![A* solving a maze, with the comparison of all four planners](docs/maze.jpg)
